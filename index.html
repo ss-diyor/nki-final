@@ -176,6 +176,11 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 @media(max-width:400px){.tb{gap:5px}#bLang{width:42px;padding:0}#bLang svg{display:none}}
 .dl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 18px;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ac);font-weight:600;text-decoration:none;text-align:center}
 .dl:hover{border-color:var(--ac)}.dl svg{width:24px;height:22px;flex:none}
+.upd{display:flex;gap:12px;align-items:flex-start;background:var(--acs);border:0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.upd-ic{flex:none;display:inline-flex;align-self:center;color:var(--ac)}.upd-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upd-body{flex:1;min-width:0;font-size:.92rem}
+.upd-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.upd-top b{color:var(--ac)}.upd-top span{color:var(--mu);font-size:.8rem}
+.upd-text{margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
 .ex{margin-top:12px;padding:10px 14px;background:var(--acs);border-radius:12px;font-size:.95rem;overflow-wrap:anywhere}.ex b{color:var(--ac)}
 .rc .ex{margin-top:8px;border-radius:11px}.so+.ex{margin-top:10px}
 /* ---------- Smooth buttons: lift on hover, springy press, ripple (see "Button effects" in the script) ---------- */
@@ -238,6 +243,10 @@ a.btn{text-decoration:none}
 <div class="w">
 
 <section id="start" class="card">
+<div class="upd" id="siteNote" role="status" hidden="">
+<span class="upd-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span>
+<div class="upd-body"><div class="upd-top"><b id="noteTitle"></b><span id="noteDate"></span></div><div class="upd-text" id="noteText"></div></div>
+</div>
 <div class="who" id="who"></div>
 <h1 data-i="title" id="title1" style="user-select:none"></h1>
 <div class="mu" id="sub"></div>
@@ -364,6 +373,15 @@ a.btn{text-decoration:none}
 </section>
 </div>
 
+<!-- ===== UPDATE NOTE: yangilanish izohini shu yerda tahrirlang ===== -->
+<script id="noteData" type="application/json">
+{
+  "show": true,
+  "date": "",
+  "ru": "В ответах возможны ошибки. Уточняйте у преподавателя.",
+  "en": "Some answers may be wrong. Please check with your teacher."
+}
+</script>
 <dialog id="dlg" aria-labelledby="dlgT" aria-describedby="dlgP"><div class="dlg-b"><div class="dlg-i" id="dlgI" aria-hidden="true"></div><h2 id="dlgT"></h2><p id="dlgP"></p>
 <div class="dlg-a"><button type="button" class="btn sec" id="dlgNo"></button><button type="button" class="btn" id="dlgYes"></button></div></div></dialog>
 <!-- ===== STATISTIKA: manzillarni shu yerga yozing (bo'sh bo'lsa, hech narsa yuborilmaydi) =====
@@ -425,7 +443,7 @@ pinLbl:'PIN',pinEnter:'Enter',pinWrong:'Wrong PIN.',pinPh:'New PIN (4+ character
 aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',tagMod:'Modified',tagNew:'New',ansLbl:'Answer: {0}',aFlag:'Mark for check',
 editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
 errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
-finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',stTitle:'Student statistics',stNote:'Shows only attempts stored on this device (browser).',stSummary:'{0} profiles · {1} attempts · average {2}%',stNone:'No student attempts stored on this device yet.',stName:'Student',stGroup:'Group',stAtt:'Attempts',stAvg:'Average',stBest:'Best',stLast:'Last attempt',stExport:'Export statistics',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
+noteTitle:'Note',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',stTitle:'Student statistics',stNote:'Shows only attempts stored on this device (browser).',stSummary:'{0} profiles · {1} attempts · average {2}%',stNone:'No student attempts stored on this device yet.',stName:'Student',stGroup:'Group',stAtt:'Attempts',stAvg:'Average',stBest:'Best',stLast:'Last attempt',stExport:'Export statistics',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
 ru:{allSubj:'Все предметы',yQuit:'Выйти',yDel:'Удалить',yClear:'Очистить',yGo:'Продолжить',yRetake:'Пройти заново',okBtn:'OK',title:'Итоговый экзамен',expl:'Пояснение',lblExp:'Пояснение (необязательно)',pdfDl:'Скачать банк ответов в формате PDF',bankNo:'Вопрос {0} в банке',subtitle:'Amaliy rus tili · Практический русский язык · итоговый тест, 1 курс · вопросов: {0}',
 modeA:'Режим A: Полный тест',modeAd:'Все вопросы в исходном порядке.',goFull:'Начать полный тест',
 modeB:'Режим B: Случайный тест',modeBd:'Выберите количество вопросов. Умный подбор: вопросы, которые вы ещё не решали или в которых ошибались, попадаются чаще, а вопросы из последних тестов — реже.',range:'вопросов (1–{0})',goRand:'Начать случайный тест',
@@ -451,7 +469,7 @@ pinLbl:'PIN-код',pinEnter:'Войти',pinWrong:'Неверный PIN-код.
 aSqPh:'Поиск вопросов и вариантов для правки',fMod:'Изменённые',fFlag:'На проверку',tagMod:'Изменён',tagNew:'Новый',ansLbl:'Ответ: {0}',aFlag:'Отметить для проверки',
 editQ:'Редактирование вопроса {0}',newQ:'Новый вопрос',lblQ:'Текст вопроса',lblOpt:'Вариант {0}',lblCorr:'Верный',eSave:'Сохранить',eSaveNext:'Сохранить и далее',eBack:'К списку',eDel:'Удалить вопрос',eReset:'Вернуть исходный',eFlagT:'Отметить для проверки',
 errQ:'Текст вопроса не может быть пустым.',errOpt:'Заполните все четыре варианта.',errCorr:'Выберите хотя бы один верный ответ.',aSaved:'Сохранено.',aDeleted:'Вопрос удалён.',aRestored:'Исходный вариант восстановлен.',aImported:'Импортировано вопросов: {0}.',aAdded:'Вопрос добавлен.',delQ2:'Удалить вопрос {0}? Это действие нельзя отменить.',
-aProfile:'Профиль студента',aExit:'Выйти из профиля',aSearch:'Поиск по вопросам',aFMinus:'Уменьшить шрифт',aFPlus:'Увеличить шрифт',aTheme:'Сменить тему',aDel:'Удалить профиль'}
+noteTitle:'Примечание',aProfile:'Профиль студента',aExit:'Выйти из профиля',aSearch:'Поиск по вопросам',aFMinus:'Уменьшить шрифт',aFPlus:'Увеличить шрифт',aTheme:'Сменить тему',aDel:'Удалить профиль'}
 };
 let lang='en';
 const t=(k,...a)=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
@@ -493,6 +511,7 @@ function applyLang(){
  $('bLang').setAttribute('aria-label',lang==='ru'?'Language: Русский':'Language: English');
  buildStart();
  $('bProfile').setAttribute('aria-label',t(cur==='profile'?'aExit':'aProfile'));
+ renderNote();
  if(cur==='start')updateWho();
  if(cur==='quiz')render();
  if(cur==='result'){resultText();review()}
@@ -778,6 +797,13 @@ $('aFile').addEventListener('change',()=>{const f=$('aFile').files&&$('aFile').f
   $('aFile').value=''};rd.readAsText(f)});
 $('aRst').onclick=()=>{ask(t('resetAllQ'),{yes:'yGo',danger:true},()=>{store.set('fe-bank','');loadBank();buildStart();renderAdmin();flash(t('aRestored'))})};
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin'&&cur==='start')show('admin')});
+
+/* ---------- Update note ---------- */
+let NOTE={show:false};
+try{NOTE=JSON.parse($('noteData').textContent)}catch(e){}
+function renderNote(){const el=$('siteNote'),txt=String(NOTE[lang]||NOTE.ru||NOTE.en||'').trim();
+ el.hidden=!(NOTE.show&&txt);if(el.hidden)return;
+ $('noteTitle').textContent=t('noteTitle');$('noteDate').textContent=NOTE.date||'';$('noteText').textContent=txt}
 
 /* ---------- Statistics ----------
    One row per test goes to the Google Sheet: group, subject, mode and result. The name is not sent.
